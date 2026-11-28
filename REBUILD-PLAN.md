@@ -66,6 +66,12 @@ after-hours=overtime; total capped at 36h. All thresholds/rates come from
 - Online-only v1 (installable manifest, no service worker).
 - Scoro webhook requires a shared secret (`SCORO_WEBHOOK_SECRET`).
 
+### Consequences of "QMS must not be changed" (Phase 2)
+- **Employees are read-only in Timekeeper.** Adding/editing/deleting employees (name, designation, department, reportsTo, employee number) happens in QMS. Timekeeper's Team screen only assigns the Timekeeper role + colour, stored in `timekeeper_members/{employeeId}`. The old "delete employee cascades to time entries" no longer applies.
+- **Reference lists (designations / departments / roles) are dropped.** They only fed the old employee edit form; QMS owns those values now.
+- **Two composite indexes** are needed on `timekeeper_time_entries` (see `firestore.indexes.json`). They are additive and only cover Timekeeper's collection. Create them individually (Firebase console, or the link in the first "requires an index" error). Never run `firebase deploy --only firestore` from this repo against the QMS project.
+- Time entries use `end_time: null` while running (old app used "").
+
 ### Original options
 1. **Shared employees:** reuse/mirror the HR/QMS `employees` collection for one source
    of truth (recommended) vs keep a TIMEKEEPER-local copy. Default: align shape now,
@@ -79,7 +85,7 @@ after-hours=overtime; total capped at 36h. All thresholds/rates come from
 ## Suggested build phases
 1. ✅ Scaffold Next.js app on the stack (auth, firebase client/admin, layout, shadcn) —
    mirror the QMS project structure.
-2. Data layer: server-side route handlers (firebase-admin) over `timekeeper_*` collections; no Firestore rules changes (QMS owns rules).
+2. ✅ Data layer: server-side route handlers (firebase-admin) over `timekeeper_*` collections; no Firestore rules changes (QMS owns rules).
 3. Core: timer + entries + classification (+ unit tests on classifyEntry).
 4. Management: projects, team, settings (rules/holidays/ref).
 5. Scoro webhook route + logs/field-map UI (with secret check).
