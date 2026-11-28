@@ -1,7 +1,21 @@
-# Firebase App Hosting configuration
-# This file defines how your application environment is configured.
-# Note: Sensitive environment variables like FIREBASE_SERVICE_ACCOUNT 
-# are managed directly in the Firebase Console under App Hosting > Settings.
+# Firebase App Hosting backend configuration.
+# https://firebase.google.com/docs/app-hosting/configure
+#
+# This app runs on the shared OMWANDI Firebase project (same project as QMS)
+# so one employee login works across apps. Client Firebase config is injected
+# automatically by App Hosting (initializeApp() with no args).
 
-runtime: nodejs18
-entrypoint: npm start
+runConfig:
+  maxInstances: 1
+
+env:
+  # Service account JSON for firebase-admin (route handlers / server actions).
+  - variable: FIREBASE_SERVICE_ACCOUNT
+    secret: FIREBASE_SERVICE_ACCOUNT
+    availability:
+      - RUNTIME
+  # Shared secret Scoro must send on the webhook (Phase 5).
+  - variable: SCORO_WEBHOOK_SECRET
+    secret: SCORO_WEBHOOK_SECRET
+    availability:
+      - RUNTIME

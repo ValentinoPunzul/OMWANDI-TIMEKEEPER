@@ -1,0 +1,22 @@
+{
+  "name": "omwandi-timekeeper",
+  "version": "1.0.0",
+  "description": "Premium Full-Stack Mobile PWA Timekeeper with Offline Sync and Firebase Realtime Database",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "firebase-admin": "^12.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "zod": "^4.4.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Antigravity Dev Team",
+  "license": "MIT"
+}
