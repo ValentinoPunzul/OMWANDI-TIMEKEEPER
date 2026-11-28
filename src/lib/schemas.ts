@@ -161,3 +161,18 @@ export interface HoursSummary {
   /** Total logged hours per employee, only for people the viewer may see. */
   byEmployee: Record<string, number>;
 }
+
+// ---------------------------------------------------------------- Scoro webhook logs
+export type WebhookOutcome = 'created' | 'updated' | 'skipped' | 'error';
+
+export interface WebhookLog {
+  id: string;
+  received_at: string;
+  entity_type: string | null;
+  fields: string[];
+  /** Raw JSON, stored as text (Firestore cannot hold nested arrays). */
+  payload: string;
+  outcome: WebhookOutcome;
+  project_id: string | null;
+  message: string;
+}
