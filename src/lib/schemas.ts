@@ -69,6 +69,16 @@ export interface TimeEntry {
   updated_at: string;
 }
 
+export interface HydratedEntry extends TimeEntry {
+  employee_name: string;
+  project_name: string;
+}
+
+export interface EntryPage {
+  entries: HydratedEntry[];
+  nextCursor: string | null;
+}
+
 export const entryListQuerySchema = z.object({
   employeeId: z.string().min(1).optional(),
   projectId: z.string().min(1).optional(),

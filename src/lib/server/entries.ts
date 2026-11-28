@@ -8,7 +8,10 @@ import { listTeamEmployees } from '@/lib/server/employees';
 import { getProject, listProjects } from '@/lib/server/projects';
 import { canAccessEmployee, visibleEmployeeIds, type Viewer } from '@/lib/team';
 import { isManager } from '@/lib/permissions';
+import { isNptProject } from '@/lib/projects';
 import type {
+  EntryPage,
+  HydratedEntry,
   EntryListQuery,
   StartEntryInput,
   TimeEntry,
@@ -20,15 +23,6 @@ const IN_CHUNK = 30;
 
 const col = () => adminDb().collection(TK_COLLECTIONS.timeEntries);
 
-export interface HydratedEntry extends TimeEntry {
-  employee_name: string;
-  project_name: string;
-}
-
-export interface EntryPage {
-  entries: HydratedEntry[];
-  nextCursor: string | null;
-}
 
 function chunk<T>(items: readonly T[], size: number): T[][] {
   const out: T[][] = [];
@@ -104,7 +98,9 @@ export async function listEntries(viewer: Viewer, query: EntryListQuery): Promis
 /** Starts a timer. One active timer per employee, enforced in a transaction. */
 export async function startEntry(viewer: Viewer, createdBy: string, input: StartEntryInput): Promise<TimeEntry> {
   await assertAccess(viewer, input.employee_id);
-  if (!(await getProject(input.project_id))) throw badRequest('Project not found.');
+  const project = await getProject(input.project_id);
+  if (!project) throw badRequest('Project not found.');
+  if (isNptProject(project) && !input.description?.trim()) throw badRequest('Enter a reason for NPT.');
 
   const now = new Date().toISOString();
   const ref = col().doc();

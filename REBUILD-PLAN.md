@@ -86,7 +86,7 @@ after-hours=overtime; total capped at 36h. All thresholds/rates come from
 1. ✅ Scaffold Next.js app on the stack (auth, firebase client/admin, layout, shadcn) —
    mirror the QMS project structure.
 2. ✅ Data layer: server-side route handlers (firebase-admin) over `timekeeper_*` collections; no Firestore rules changes (QMS owns rules).
-3. Core: timer + entries + classification (+ unit tests on classifyEntry).
+3. ✅ Core: timer + entries + classification (+ unit tests on classifyEntry).
 4. Management: projects, team, settings (rules/holidays/ref).
 5. Scoro webhook route + logs/field-map UI (with secret check).
 6. Dashboard/timesheets reports; polish; PWA (if chosen).
