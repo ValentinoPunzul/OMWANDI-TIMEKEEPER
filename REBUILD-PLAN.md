@@ -70,6 +70,8 @@ after-hours=overtime; total capped at 36h. All thresholds/rates come from
 - **Employees are read-only in Timekeeper.** Adding/editing/deleting employees (name, designation, department, reportsTo, employee number) happens in QMS. Timekeeper's Team screen only assigns the Timekeeper role + colour, stored in `timekeeper_members/{employeeId}`. The old "delete employee cascades to time entries" no longer applies.
 - **Reference lists (designations / departments / roles) are dropped.** They only fed the old employee edit form; QMS owns those values now.
 - **Two composite indexes** are needed on `timekeeper_time_entries` (see `firestore.indexes.json`). They are additive and only cover Timekeeper's collection. Create them individually (Firebase console, or the link in the first "requires an index" error). Never run `firebase deploy --only firestore` from this repo against the QMS project.
+- Old "HR Dispatch" settings tab is dropped: it had no server route; the Timesheets CSV export (Phase 6) covers it.
+- Logged hours per project/employee come from `GET /api/stats/hours` over all entries (the old app summed only the last 100 loaded entries).
 - Time entries use `end_time: null` while running (old app used "").
 
 ### Original options
@@ -87,7 +89,7 @@ after-hours=overtime; total capped at 36h. All thresholds/rates come from
    mirror the QMS project structure.
 2. ✅ Data layer: server-side route handlers (firebase-admin) over `timekeeper_*` collections; no Firestore rules changes (QMS owns rules).
 3. ✅ Core: timer + entries + classification (+ unit tests on classifyEntry).
-4. Management: projects, team, settings (rules/holidays/ref).
+4. ✅ Management: projects, team, settings (rules/holidays/ref).
 5. Scoro webhook route + logs/field-map UI (with secret check).
 6. Dashboard/timesheets reports; polish; PWA (if chosen).
 7. Deploy to App Hosting; smoke test.

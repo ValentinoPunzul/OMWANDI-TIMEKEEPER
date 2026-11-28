@@ -153,3 +153,11 @@ export const memberUpdateSchema = z.object({
   role: z.enum(TIMEKEEPER_ROLES),
   color: hexColor.optional(),
 });
+
+// ---------------------------------------------------------------- Stats
+export interface HoursSummary {
+  /** Total logged hours per project, across everyone (project-level figure). */
+  byProject: Record<string, number>;
+  /** Total logged hours per employee, only for people the viewer may see. */
+  byEmployee: Record<string, number>;
+}
