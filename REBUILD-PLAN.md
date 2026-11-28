@@ -93,7 +93,7 @@ after-hours=overtime; total capped at 36h. All thresholds/rates come from
 3. ✅ Core: timer + entries + classification (+ unit tests on classifyEntry).
 4. ✅ Management: projects, team, settings (rules/holidays/ref).
 5. ✅ Scoro webhook route + logs/field-map UI (with secret check).
-6. Dashboard/timesheets reports; polish; PWA (if chosen).
+6. ✅ Dashboard (live clock, active connections with stop, daily hours Normal/OT/DT/NPT) and Timesheets (filters, classified hours, load more, edit/delete, CSV export). Days are Namibian calendar days (the old report used UTC days). Online-only, so no PWA work.
 7. Deploy to App Hosting; smoke test.
 
 ## Reference (old app, to read during build)

@@ -1,5 +1,5 @@
-import { PagePlaceholder } from '@/components/page-placeholder';
+import { DashboardView } from '@/components/dashboard/dashboard-view';
 
-export default function Page() {
-  return <PagePlaceholder title="Dashboard" phase="Phase 6" />;
+export default function DashboardPage() {
+  return <DashboardView />;
 }

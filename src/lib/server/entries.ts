@@ -88,6 +88,7 @@ export async function listEntries(viewer: Viewer, query: EntryListQuery): Promis
     ...e,
     employee_name: names.get(e.employee_id) ?? 'Unknown',
     project_name: projectNames.get(e.project_id) ?? 'Internal',
+    started_by_name: e.started_by && e.started_by !== e.employee_id ? names.get(e.started_by) ?? null : null,
   }));
 
   const fetchedFull = snaps.some((s) => s.size === query.limit);
@@ -113,6 +114,7 @@ export async function startEntry(viewer: Viewer, createdBy: string, input: Start
     end_time: null,
     total_hours: 0,
     created_by: createdBy,
+    started_by: viewer.employeeId,
     updated_at: now,
   };
 

@@ -65,13 +65,18 @@ export interface TimeEntry {
   /** null while the timer is running. */
   end_time: string | null;
   total_hours: number;
+  /** Firebase uid of whoever pressed start. */
   created_by: string;
+  /** Employee id of whoever pressed start (a foreman starting for a team member). */
+  started_by?: string | null;
   updated_at: string;
 }
 
 export interface HydratedEntry extends TimeEntry {
   employee_name: string;
   project_name: string;
+  /** Name of the foreman/leader who started it for someone else, else null. */
+  started_by_name: string | null;
 }
 
 export interface EntryPage {

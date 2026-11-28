@@ -1,5 +1,11 @@
-import { PagePlaceholder } from '@/components/page-placeholder';
+'use client';
 
-export default function Page() {
-  return <PagePlaceholder title="Timesheets" phase="Phase 6" />;
+import { TimesheetsView } from '@/components/timesheets/timesheets-view';
+import { useTimekeeper } from '@/context/timekeeper-context';
+import { isManager } from '@/lib/permissions';
+
+export default function TimesheetsPage() {
+  const { currentUser } = useTimekeeper();
+  if (!currentUser) return null;
+  return <TimesheetsView canEdit={isManager(currentUser)} />;
 }
