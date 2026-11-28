@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { signInWithEmailAndPassword, signOut as firebaseSignOut } from 'firebase/auth';
 import { useFirebase } from '@/firebase';
 import { loginErrorMessage, toLoginEmail } from '@/lib/auth';
-import { loadCurrentUser } from '@/lib/profile';
+import { apiRequest } from '@/lib/api-client';
 import type { CurrentUser } from '@/lib/types';
 
 interface TimekeeperContextValue {
@@ -20,7 +20,7 @@ interface TimekeeperContextValue {
 const TimekeeperContext = createContext<TimekeeperContextValue | undefined>(undefined);
 
 export function TimekeeperProvider({ children }: { children: ReactNode }) {
-  const { auth, firestore, user, isUserLoading } = useFirebase();
+  const { auth, user, isUserLoading } = useFirebase();
   const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null);
   const [isProfileLoading, setIsProfileLoading] = useState(false);
   const [profileError, setProfileError] = useState<string | null>(null);
@@ -33,7 +33,7 @@ export function TimekeeperProvider({ children }: { children: ReactNode }) {
     }
     let cancelled = false;
     setIsProfileLoading(true);
-    loadCurrentUser(firestore, user)
+    apiRequest<CurrentUser>(user, '/api/me')
       .then((profile) => {
         if (!cancelled) {
           setCurrentUser(profile);
@@ -50,7 +50,7 @@ export function TimekeeperProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [firestore, user]);
+  }, [user]);
 
   const signIn = useCallback(
     async (employeeNumber: string, password: string) => {

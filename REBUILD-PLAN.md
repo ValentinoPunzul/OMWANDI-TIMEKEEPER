@@ -60,8 +60,9 @@ after-hours=overtime; total capped at 36h. All thresholds/rates come from
 ## Decisions (confirmed by Tino, 2026-11-28)
 
 **Outcome:** all four recommendations accepted:
-- Build on the **QMS Firebase project** (`studio-9450480546-a2cc7`) and share its `employees` + `users`; Timekeeper data lives in its own collections. Firestore rules are per project, so Timekeeper rules must be **merged into QMS's firestore.rules**, never deployed separately over them.
-- Timekeeper roles (Administrator / Foreman / Employee) live in `timekeeper_members/{uid}` (admin-writable only). Not on `users/{uid}`, because QMS rules let a user update their own users doc. QMS admins bootstrap as Administrator until a membership exists. Team Leader still detected from designation.
+- Build on the **QMS Firebase project** (`studio-9450480546-a2cc7`) and share its `employees` + `users`.
+- **QMS must not be changed** (Tino, 2026-11-28): no QMS code, data shape or Firestore rules changes. Timekeeper adapts: it only READS `users`/`employees`, its own collections are prefixed `timekeeper_` (see `src/lib/collections.ts`), and they are accessed ONLY server-side via firebase-admin route handlers. QMS rules have no catch-all, so clients are denied on `timekeeper_*` by default; no rules deploy is ever needed from this repo.
+- Timekeeper roles (Administrator / Foreman / Employee) live in `timekeeper_members/{uid}`, written only by Timekeeper admins through the server. QMS admins bootstrap as Administrator until a membership exists. Team Leader still detected from designation.
 - Online-only v1 (installable manifest, no service worker).
 - Scoro webhook requires a shared secret (`SCORO_WEBHOOK_SECRET`).
 
@@ -78,7 +79,7 @@ after-hours=overtime; total capped at 36h. All thresholds/rates come from
 ## Suggested build phases
 1. ✅ Scaffold Next.js app on the stack (auth, firebase client/admin, layout, shadcn) —
    mirror the QMS project structure.
-2. Data layer + Firestore security rules; seed a few employees/projects.
+2. Data layer: server-side route handlers (firebase-admin) over `timekeeper_*` collections; no Firestore rules changes (QMS owns rules).
 3. Core: timer + entries + classification (+ unit tests on classifyEntry).
 4. Management: projects, team, settings (rules/holidays/ref).
 5. Scoro webhook route + logs/field-map UI (with secret check).

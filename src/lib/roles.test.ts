@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveRole } from '@/lib/profile';
+import { resolveRole } from '@/lib/roles';
 
 describe('resolveRole', () => {
   it('uses the Timekeeper membership role when set', () => {
